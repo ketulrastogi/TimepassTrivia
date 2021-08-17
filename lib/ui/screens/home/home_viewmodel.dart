@@ -24,8 +24,18 @@ class HomeScreenViewModel extends BaseViewModel {
   late String _selectedDifficulty = 'easy';
   String get selectedDifficulty => _selectedDifficulty;
 
+  late RewardedAd _rewardedAd;
+  RewardedAd get rewardedAd => _rewardedAd;
+
+  bool _isRewardedAdReady = false;
+  bool get isRewardedAdReady => _isRewardedAdReady;
+
+  int _rewardAmount = 0;
+  int get rewardAmount => _rewardAmount;
+
   initialise() async {
     await initialiseAndLoadAds();
+    await loadRewardedAd();
     fetchCategories();
   }
 
@@ -51,6 +61,51 @@ class HomeScreenViewModel extends BaseViewModel {
     _bannerAd.load();
   }
 
+  Future<void> loadRewardedAd() async {
+    await RewardedAd.load(
+      adUnitId: AdHelper.rewardedAdUnitId,
+      request: AdRequest(),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          this._rewardedAd = ad;
+          notifyListeners();
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (ad) {
+              _isRewardedAdReady = false;
+              ad.dispose();
+              notifyListeners();
+              loadRewardedAd();
+            },
+            onAdShowedFullScreenContent: (RewardedAd ad) =>
+                print('$ad onAdShowedFullScreenContent.'),
+            onAdFailedToShowFullScreenContent: (RewardedAd ad, AdError error) {
+              print('$ad onAdFailedToShowFullScreenContent: $error');
+              ad.dispose();
+            },
+            onAdImpression: (RewardedAd ad) =>
+                print('$ad impression occurred.'),
+          );
+
+          _isRewardedAdReady = true;
+          print('Rewarded Ad Loaded');
+        },
+        onAdFailedToLoad: (err) {
+          print('Failed to load a rewarded ad: ${err.message}');
+          _isRewardedAdReady = false;
+          notifyListeners();
+        },
+      ),
+    );
+  }
+
+  showRewardedVideoAd() async {
+    await _rewardedAd.show(onUserEarnedReward: (rewardedAd, rewardItem) {
+      _rewardAmount = rewardItem.amount.toInt();
+      print('Rewarded Amount: $_rewardAmount');
+      notifyListeners();
+    });
+  }
+
   fetchCategories() {
     _categories = _triviaService.categories;
     _difficultyList = _triviaService.difficultyList;
@@ -63,11 +118,12 @@ class HomeScreenViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  navigateToQuizScreen(String category) {
+  navigateToQuizScreen(String category, String? difficulty) {
     _navigationService.clearStackAndShow(
       Routes.quizScreenView,
       arguments: QuizScreenViewArguments(
         category: category,
+        difficulty: difficulty!.toLowerCase(),
       ),
     );
   }

@@ -53,6 +53,7 @@ class StackedRouter extends RouterBase {
         builder: (context) => QuizScreenView(
           key: args.key,
           category: args.category,
+          difficulty: args.difficulty,
         ),
         settings: data,
       );
@@ -85,7 +86,8 @@ class HomeScreenViewArguments {
 class QuizScreenViewArguments {
   final Key? key;
   final String? category;
-  QuizScreenViewArguments({this.key, this.category});
+  final String? difficulty;
+  QuizScreenViewArguments({this.key, this.category, this.difficulty});
 }
 
 /// ResultScreenView arguments holder class

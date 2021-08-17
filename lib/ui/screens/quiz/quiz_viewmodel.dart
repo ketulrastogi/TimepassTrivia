@@ -60,7 +60,7 @@ class QuizScreenViewModel extends BaseViewModel {
   Timer? _timer;
   Timer? get timer => _timer;
 
-  initialise(String category, double width) async {
+  initialise(String category, double width, String difficulty) async {
     _questionList = [];
     _selectedOptionList = [];
     _selectedOption = null;
@@ -69,7 +69,7 @@ class QuizScreenViewModel extends BaseViewModel {
     setBusy(true);
     await initialiseAndLoadAds();
     await loadRewardedAd();
-    await fetchTriviaQuestions(category);
+    await fetchTriviaQuestions(category, difficulty);
 
     setTimerWidgetWidth(width);
     startTimer();
@@ -152,9 +152,9 @@ class QuizScreenViewModel extends BaseViewModel {
     _bannerAd.load();
   }
 
-  Future<void> fetchTriviaQuestions(String category) async {
-    Res<TriviaQuestionsResBody?, ApiResError?> res =
-        await _triviaService.fetchTriviaQuestions(category: category);
+  Future<void> fetchTriviaQuestions(String category, String difficulty) async {
+    Res<TriviaQuestionsResBody?, ApiResError?> res = await _triviaService
+        .fetchTriviaQuestions(category: category, difficulty: difficulty);
     // print('Response: ${res.isSuccess}');
     // print('Response: ${res.res?.toJson()}');
     print('Response: ${res.res?.results.length}');
@@ -262,13 +262,17 @@ class QuizScreenViewModel extends BaseViewModel {
   calculateResult() async {
     saveAnswer();
     stopTimer();
-    await _rewardedAd.show(onUserEarnedReward: (rewardedAd, rewardItem) {
-      _rewardAmount = rewardItem.amount.toInt();
-      print('Rewarded Amount: $_rewardAmount');
+    if (_isRewardedAdReady) {
+      await _rewardedAd.show(onUserEarnedReward: (rewardedAd, rewardItem) {
+        _rewardAmount = rewardItem.amount.toInt();
+        print('Rewarded Amount: $_rewardAmount');
 
+        navigateToResultScreen();
+        notifyListeners();
+      });
+    } else {
       navigateToResultScreen();
-      notifyListeners();
-    });
+    }
   }
 
   navigateToResultScreen() {

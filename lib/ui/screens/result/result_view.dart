@@ -1,3 +1,5 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:stacked/stacked.dart';
@@ -13,11 +15,19 @@ class ResultScreenView extends StatelessWidget {
       {Key? key, required this.questionList, required this.selectedOptionList})
       : super(key: key);
 
+  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
+
   @override
   Widget build(BuildContext context) {
     return ViewModelBuilder<ResultScreenViewModel>.reactive(
-      onModelReady: (model) async =>
-          await model.initialise(questionList, selectedOptionList),
+      onModelReady: (model) async {
+        analytics.setCurrentScreen(
+            screenName: 'Result Screen',
+            screenClassOverride: 'ResultScreenView');
+        await model.initialise(questionList, selectedOptionList);
+      },
       // onDispose: (model) => model.rewardedAd.dispose(),
       disposeViewModel: true,
       builder: (context, model, child) {

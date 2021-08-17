@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "951986868321",
+    "project_id": "timepass-trivia",
+    "storage_bucket": "timepass-trivia.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951986868321:android:4fa85e503b7bde5d969a20",
+        "android_client_info": {
+          "package_name": "com.ketulrastogi.timepasstrivia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "951986868321-952ibee4ho8kbn8e6e16j5l9qp91pgkh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ketulrastogi.timepasstrivia",
+            "certificate_hash": "591589916a482dfdb8d26db4d6498838c88b6316"
+          }
+        },
+        {
+          "client_id": "951986868321-am51a884j7k4i4nlfeht7v7j8390e5th.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQTYBbQXdle46iMe4fsIXENq15BuALWig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "951986868321-am51a884j7k4i4nlfeht7v7j8390e5th.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
