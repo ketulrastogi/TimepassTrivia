@@ -27,7 +27,11 @@ class QuizScreenView extends StatelessWidget {
             contentType: '$difficulty!', itemId: '$category!}');
         return await model.initialise(category!, width, difficulty!);
       },
-      onDispose: (model) => model.bannerAd.dispose(),
+      onDispose: (model) {
+        model.bannerAd.dispose();
+        model.timer?.cancel();
+        model.adReloadTimer?.cancel();
+      },
       disposeViewModel: true,
       builder: (context, model, child) {
         double width = MediaQuery.of(context).size.width;
@@ -167,6 +171,22 @@ class QuizScreenView extends StatelessWidget {
                                           ),
                                         ],
                                       ),
+                                      if (model.isBannerAdReady)
+                                        Align(
+                                          alignment: Alignment.topCenter,
+                                          child: Container(
+                                            // color: Colors.white,
+                                            width: model.bannerAd.size.width
+                                                .toDouble(),
+                                            height: model.bannerAd.size.height
+                                                .toDouble(),
+                                            child: AdWidget(ad: model.bannerAd),
+                                          ),
+                                        ),
+                                      if (model.isBannerAdReady)
+                                        SizedBox(
+                                          height: height * 0.02,
+                                        ),
                                       Column(
                                         children: [
                                           ...model.options
@@ -300,16 +320,6 @@ class QuizScreenView extends StatelessWidget {
                               ),
                             ),
                 ),
-                if (model.isBannerAdReady)
-                  Align(
-                    alignment: Alignment.topCenter,
-                    child: Container(
-                      // color: Colors.white,
-                      width: model.bannerAd.size.width.toDouble(),
-                      height: model.bannerAd.size.height.toDouble(),
-                      child: AdWidget(ad: model.bannerAd),
-                    ),
-                  ),
               ],
             ),
           ),

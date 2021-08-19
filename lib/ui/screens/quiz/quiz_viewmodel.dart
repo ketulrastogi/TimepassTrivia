@@ -66,6 +66,9 @@ class QuizScreenViewModel extends BaseViewModel {
   Timer? _timer;
   Timer? get timer => _timer;
 
+  Timer? _adReloadTimer;
+  Timer? get adReloadTimer => _adReloadTimer;
+
   initialise(String category, double width, String difficulty) async {
     _questionList = [];
     _selectedOptionList = [];
@@ -76,7 +79,13 @@ class QuizScreenViewModel extends BaseViewModel {
     await initialiseAndLoadAds();
     await loadRewardedAd();
     await fetchTriviaQuestions(category, difficulty);
-
+    Timer.periodic(Duration(seconds: 1), (adtimer) {
+      _adReloadTimer = adtimer;
+      notifyListeners();
+      if (adtimer.tick == 21) {
+        initialiseAndLoadAds();
+      }
+    });
     setTimerWidgetWidth(width);
     startTimer();
     setBusy(false);
