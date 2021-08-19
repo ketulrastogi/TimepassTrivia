@@ -200,7 +200,7 @@ class QuizScreenViewModel extends BaseViewModel {
   startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      if (timer.tick == 10) {
+      if (timer.tick == 30) {
         timer.cancel();
 
         if (_currentIndex < _noOfQuestions!) {
@@ -243,7 +243,7 @@ class QuizScreenViewModel extends BaseViewModel {
   setTimerWidgetWidth(double value) {
     // print('Width: $value');
     _timerWidgetWidth = 0;
-    _timerWidgetWidthByTen = value / 10;
+    _timerWidgetWidthByTen = value / 30;
     // print('Width: $value, WidthByTen: $_timerWidgetWidthByTen');
     notifyListeners();
   }
@@ -252,7 +252,7 @@ class QuizScreenViewModel extends BaseViewModel {
     if (tick == 0) {
       _timerWidgetWidth = 0;
     }
-    if (tick < 11) {
+    if (tick < 31) {
       _timerWidgetWidth += _timerWidgetWidthByTen;
     }
     // print('TimerWidgetWidth: $_timerWidgetWidth');
