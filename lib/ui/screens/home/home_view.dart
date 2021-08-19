@@ -30,6 +30,10 @@ class HomeScreenView extends StatelessWidget {
         return WillPopScope(
           onWillPop: () async {
             if (model.isRewardedAdReady) {
+              await analytics.setCurrentScreen(
+                screenName: 'Rewarded Ad Screen',
+                screenClassOverride: 'RewardedAdScreen',
+              );
               await model.showRewardedVideoAd();
             }
             return await Future.value(true);
@@ -71,87 +75,88 @@ class HomeScreenView extends StatelessWidget {
                   ),
                 ],
               ),
-              body: Stack(
+              body: Column(
                 children: [
-                  GridView.builder(
-                    itemCount: model.categories.keys.length,
-                    padding: EdgeInsets.all(16.0),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 8.0,
-                      mainAxisSpacing: 8.0,
-                    ),
-                    itemBuilder: (BuildContext context, int index) {
-                      String title = model.categories.entries
-                          .elementAt(index)
-                          .value
-                          .toString();
-                      if (title.contains(':')) {
-                        title = title.split(':').last.trim();
-                      }
-                      return MaterialButton(
-                        // elevation: 0,
-                        color: Theme.of(context).primaryColor,
-                        onPressed: () async {
-                          model.navigateToQuizScreen(
-                              model.categories.entries.elementAt(index).key,
-                              model.selectedDifficulty);
-                        },
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16.0),
-                        ),
-                        child: Container(
-                          padding: EdgeInsets.all(16.0),
-                          child: Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  height: 56.0,
-                                  width: 56.0,
-                                  child: Image.asset(
-                                    'assets/${model.categories.entries.elementAt(index).key}.png',
-                                    color: Theme.of(context)
-                                        .textTheme
-                                        .headline6
-                                        ?.color,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 16.0,
-                                ),
-                                Text(
-                                  AppConstants.unescape.convert(
-                                    '$title',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .subtitle1
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                ),
-                              ],
+                  Expanded(
+                    child: GridView.builder(
+                      itemCount: model.categories.keys.length,
+                      padding: EdgeInsets.all(16.0),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 8.0,
+                        mainAxisSpacing: 8.0,
+                      ),
+                      itemBuilder: (BuildContext context, int index) {
+                        String title = model.categories.entries
+                            .elementAt(index)
+                            .value
+                            .toString();
+                        if (title.contains(':')) {
+                          title = title.split(':').last.trim();
+                        }
+                        return LayoutBuilder(builder: (context, constraints) {
+                          return MaterialButton(
+                            // elevation: 0,
+                            color: Theme.of(context).primaryColor,
+                            onPressed: () async {
+                              model.navigateToQuizScreen(
+                                  model.categories.entries.elementAt(index).key,
+                                  model.selectedDifficulty);
+                            },
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16.0),
                             ),
-                          ), //just for testing, will fill with image later
-                        ),
-                      );
-                    },
+                            child: Container(
+                              padding: EdgeInsets.all(16.0),
+                              child: Center(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: constraints.maxHeight / 3,
+                                      width: constraints.maxWidth / 3,
+                                      child: Image.asset(
+                                        'assets/${model.categories.entries.elementAt(index).key}.png',
+                                        color: Theme.of(context)
+                                            .textTheme
+                                            .headline6
+                                            ?.color,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: constraints.maxHeight * 0.05,
+                                    ),
+                                    Text(
+                                      AppConstants.unescape.convert(
+                                        '$title',
+                                      ),
+                                      textAlign: TextAlign.center,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .subtitle1
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize:
+                                                constraints.maxHeight * 0.08,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ), //just for testing, will fill with image later
+                            ),
+                          );
+                        });
+                      },
+                    ),
                   ),
                   if (model.isBannerAdReady)
-                    Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: Container(
-                          color: Colors.white,
-                          width: model.bannerAd.size.width.toDouble(),
-                          height: model.bannerAd.size.height.toDouble(),
-                          child: AdWidget(ad: model.bannerAd),
-                        ),
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        color: Colors.white,
+                        width: model.bannerAd.size.width.toDouble(),
+                        height: model.bannerAd.size.height.toDouble(),
+                        child: AdWidget(ad: model.bannerAd),
                       ),
                     ),
                 ],

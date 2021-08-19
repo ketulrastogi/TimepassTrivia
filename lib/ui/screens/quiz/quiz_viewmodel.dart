@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
@@ -14,6 +16,10 @@ import 'package:timepasstrivia/models/trivia_questions_res_body.dart';
 import 'package:timepasstrivia/services/trivia_service.dart';
 
 class QuizScreenViewModel extends BaseViewModel {
+  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
+
   late BannerAd _bannerAd;
   BannerAd get bannerAd => _bannerAd;
 
@@ -263,6 +269,10 @@ class QuizScreenViewModel extends BaseViewModel {
     saveAnswer();
     stopTimer();
     if (_isRewardedAdReady) {
+      await analytics.setCurrentScreen(
+        screenName: 'Home Screen',
+        screenClassOverride: 'HomeScreenView',
+      );
       await _rewardedAd.show(onUserEarnedReward: (rewardedAd, rewardItem) {
         _rewardAmount = rewardItem.amount.toInt();
         print('Rewarded Amount: $_rewardAmount');
