@@ -35,7 +35,7 @@ class HomeScreenViewModel extends BaseViewModel {
 
   initialise() async {
     await initialiseAndLoadAds();
-    await loadRewardedAd();
+    // await loadRewardedAd();
     fetchCategories();
   }
 

@@ -29,13 +29,13 @@ class HomeScreenView extends StatelessWidget {
       builder: (context, model, child) {
         return WillPopScope(
           onWillPop: () async {
-            if (model.isRewardedAdReady) {
-              await analytics.setCurrentScreen(
-                screenName: 'Rewarded Ad Screen',
-                screenClassOverride: 'RewardedAdScreen',
-              );
-              await model.showRewardedVideoAd();
-            }
+            // if (model.isRewardedAdReady) {
+            //   await analytics.setCurrentScreen(
+            //     screenName: 'Rewarded Ad Screen',
+            //     screenClassOverride: 'RewardedAdScreen',
+            //   );
+            //   await model.showRewardedVideoAd();
+            // }
             return await Future.value(true);
           },
           child: SafeArea(
