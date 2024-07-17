@@ -9,7 +9,7 @@ import 'package:stacked/stacked.dart';
 class HomeScreenView extends StatelessWidget {
   HomeScreenView({Key? key}) : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
@@ -54,14 +54,14 @@ class HomeScreenView extends StatelessWidget {
                       margin: EdgeInsets.all(8.0),
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).accentColor,
+                        color: Theme.of(context).colorScheme.secondary,
                         // borderRadius: BorderRadius.circular(16.0),
                       ),
                       child: DropdownButton<String>(
                         value: model.selectedDifficulty,
                         elevation: 2,
                         underline: SizedBox.shrink(),
-                        dropdownColor: Theme.of(context).accentColor,
+                        dropdownColor: Theme.of(context).colorScheme.secondary,
                         items: model.difficultyList.map((String value) {
                           return DropdownMenuItem<String>(
                             value: value,
@@ -119,7 +119,7 @@ class HomeScreenView extends StatelessWidget {
                                         'assets/${model.categories.entries.elementAt(index).key}.png',
                                         color: Theme.of(context)
                                             .textTheme
-                                            .headline6
+                                            .titleMedium
                                             ?.color,
                                       ),
                                     ),
@@ -133,7 +133,7 @@ class HomeScreenView extends StatelessWidget {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .subtitle1
+                                          .bodyLarge
                                           ?.copyWith(
                                             fontWeight: FontWeight.w600,
                                             fontSize:

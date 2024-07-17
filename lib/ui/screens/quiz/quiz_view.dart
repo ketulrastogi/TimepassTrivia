@@ -12,7 +12,7 @@ class QuizScreenView extends StatelessWidget {
   const QuizScreenView({Key? key, this.category, this.difficulty})
       : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
@@ -48,7 +48,8 @@ class QuizScreenView extends StatelessWidget {
                       ? Center(
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).accentColor),
+                              Theme.of(context).colorScheme.secondary,
+                            ),
                           ),
                         )
                       : (model.currentQuestion == null)
@@ -131,7 +132,7 @@ class QuizScreenView extends StatelessWidget {
                                                 'Question ${model.currentIndex + 1}',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline4
+                                                    .displayMedium
                                                     ?.copyWith(
                                                       fontWeight:
                                                           FontWeight.bold,
@@ -142,7 +143,7 @@ class QuizScreenView extends StatelessWidget {
                                                 ' / ${model.questionList.length}',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .subtitle1
+                                                    .bodyLarge
                                                     ?.copyWith(
                                                       fontSize: height * 0.03,
                                                     ),
@@ -161,7 +162,7 @@ class QuizScreenView extends StatelessWidget {
                                                   '${model.questionList.elementAt(model.currentIndex).question}'),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline5
+                                                  .titleLarge
                                                   ?.copyWith(
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: height * 0.04,
@@ -231,7 +232,7 @@ class QuizScreenView extends StatelessWidget {
                                                             .convert('$option'),
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6,
+                                                            .titleMedium,
                                                       ),
                                                       trailing: option ==
                                                               model
@@ -272,7 +273,9 @@ class QuizScreenView extends StatelessWidget {
                                       Center(
                                         child: ElevatedButton(
                                           style: ElevatedButton.styleFrom(
-                                            primary: Colors.pinkAccent,
+                                            foregroundColor: Theme.of(context)
+                                                .colorScheme
+                                                .secondary,
                                             padding: EdgeInsets.symmetric(
                                                 horizontal: height * 0.05,
                                                 vertical: height * 0.02),
@@ -306,7 +309,7 @@ class QuizScreenView extends StatelessWidget {
                                                 : 'NEXT',
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline6
+                                                .titleMedium
                                                 ?.copyWith(),
                                           ),
                                         ),

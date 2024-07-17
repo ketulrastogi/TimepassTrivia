@@ -16,7 +16,7 @@ import 'package:timepasstrivia/models/trivia_questions_res_body.dart';
 import 'package:timepasstrivia/services/trivia_service.dart';
 
 class QuizScreenViewModel extends BaseViewModel {
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 

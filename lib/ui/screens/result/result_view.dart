@@ -15,7 +15,7 @@ class ResultScreenView extends StatelessWidget {
       {Key? key, required this.questionList, required this.selectedOptionList})
       : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
@@ -59,7 +59,8 @@ class ResultScreenView extends StatelessWidget {
                 ? Center(
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
-                          Theme.of(context).accentColor),
+                        Theme.of(context).colorScheme.secondary,
+                      ),
                     ),
                   )
                 : SingleChildScrollView(
@@ -73,7 +74,8 @@ class ResultScreenView extends StatelessWidget {
                                 Image.asset('assets/${model.resultText}.png'),
                                 Text(
                                   'SCORE: ${model.correctAnswers} / ${model.questionList.length}',
-                                  style: Theme.of(context).textTheme.headline6,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
                                 )
                               ],
                             ),
