@@ -12,6 +12,7 @@ class AppConstants {
       seedColor: Color(0xFF28284E),
       primary: Color(0xFF28284E),
       secondary: Colors.pinkAccent,
+      brightness: Brightness.dark,
     ),
     // accentColor: Colors.pinkAccent,
     brightness: Brightness.dark,
