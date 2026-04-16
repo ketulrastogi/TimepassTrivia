@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:stacked/stacked.dart';
@@ -12,7 +11,7 @@ class QuizScreenView extends StatelessWidget {
   const QuizScreenView({Key? key, this.category, this.difficulty})
       : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
@@ -20,9 +19,9 @@ class QuizScreenView extends StatelessWidget {
   Widget build(BuildContext context) {
     final double width = MediaQuery.of(context).size.width - 32;
     return ViewModelBuilder<QuizScreenViewModel>.reactive(
-      onModelReady: (model) async {
-        analytics.setCurrentScreen(
-            screenName: 'Quiz Screen', screenClassOverride: 'QuizScreenView');
+      onViewModelReady: (model) async {
+        analytics.logScreenView(
+            screenName: 'Quiz Screen', screenClass: 'QuizScreenView');
         analytics.logSelectContent(
             contentType: '$difficulty!', itemId: '$category!}');
         return await model.initialise(category!, width, difficulty!);
@@ -34,12 +33,9 @@ class QuizScreenView extends StatelessWidget {
       },
       disposeViewModel: true,
       builder: (context, model, child) {
-        double width = MediaQuery.of(context).size.width;
         double height = MediaQuery.of(context).size.height - 56;
-        return WillPopScope(
-          onWillPop: () async {
-            return await Future.value(false);
-          },
+        return PopScope(
+          canPop: false,
           child: Scaffold(
             body: Column(
               children: [
@@ -48,7 +44,7 @@ class QuizScreenView extends StatelessWidget {
                       ? Center(
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).accentColor),
+                                Theme.of(context).colorScheme.secondary),
                           ),
                         )
                       : (model.currentQuestion == null)
@@ -131,7 +127,7 @@ class QuizScreenView extends StatelessWidget {
                                                 'Question ${model.currentIndex + 1}',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .headline4
+                                                    .headlineMedium
                                                     ?.copyWith(
                                                       fontWeight:
                                                           FontWeight.bold,
@@ -142,7 +138,7 @@ class QuizScreenView extends StatelessWidget {
                                                 ' / ${model.questionList.length}',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .subtitle1
+                                                    .titleMedium
                                                     ?.copyWith(
                                                       fontSize: height * 0.03,
                                                     ),
@@ -161,7 +157,7 @@ class QuizScreenView extends StatelessWidget {
                                                   '${model.questionList.elementAt(model.currentIndex).question}'),
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .headline5
+                                                  .headlineSmall
                                                   ?.copyWith(
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: height * 0.04,
@@ -231,7 +227,7 @@ class QuizScreenView extends StatelessWidget {
                                                             .convert('$option'),
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6,
+                                                            .titleLarge,
                                                       ),
                                                       trailing: option ==
                                                               model
@@ -272,7 +268,7 @@ class QuizScreenView extends StatelessWidget {
                                       Center(
                                         child: ElevatedButton(
                                           style: ElevatedButton.styleFrom(
-                                            primary: Colors.pinkAccent,
+                                            backgroundColor: Colors.pinkAccent,
                                             padding: EdgeInsets.symmetric(
                                                 horizontal: height * 0.05,
                                                 vertical: height * 0.02),
@@ -306,7 +302,7 @@ class QuizScreenView extends StatelessWidget {
                                                 : 'NEXT',
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .headline6
+                                                .titleLarge
                                                 ?.copyWith(),
                                           ),
                                         ),

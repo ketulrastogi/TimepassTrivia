@@ -30,6 +30,7 @@
 .pub-cache/
 .pub/
 /build/
+/key.properties
 /android/key.properties
 
 # Web related

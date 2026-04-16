@@ -1,9 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:stacked/stacked.dart';
-import 'package:timepasstrivia/constants/ad_helper.dart';
 import 'package:timepasstrivia/constants/const.dart';
 import 'package:timepasstrivia/models/trivia_question.dart';
 import 'package:timepasstrivia/ui/screens/result/result_viewmodel.dart';
@@ -15,17 +13,17 @@ class ResultScreenView extends StatelessWidget {
       {Key? key, required this.questionList, required this.selectedOptionList})
       : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
     return ViewModelBuilder<ResultScreenViewModel>.reactive(
-      onModelReady: (model) async {
-        analytics.setCurrentScreen(
+      onViewModelReady: (model) async {
+        analytics.logScreenView(
             screenName: 'Result Screen',
-            screenClassOverride: 'ResultScreenView');
+            screenClass: 'ResultScreenView');
         await model.initialise(questionList, selectedOptionList);
       },
       // onDispose: (model) => model.rewardedAd.dispose(),
@@ -34,10 +32,11 @@ class ResultScreenView extends StatelessWidget {
         // print('IsRewardedAdReady: ${model.isRewardedAdReady}');
         print('ListWithAdsLength: ${model.listWithAds.length}');
 
-        return WillPopScope(
-          onWillPop: () async {
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) async {
+            if (didPop) return;
             model.navigateToHomeScreen();
-            return Future.value(true);
           },
           child: Scaffold(
             appBar: AppBar(
@@ -59,7 +58,7 @@ class ResultScreenView extends StatelessWidget {
                 ? Center(
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
-                          Theme.of(context).accentColor),
+                          Theme.of(context).colorScheme.secondary),
                     ),
                   )
                 : SingleChildScrollView(
@@ -73,7 +72,7 @@ class ResultScreenView extends StatelessWidget {
                                 Image.asset('assets/${model.resultText}.png'),
                                 Text(
                                   'SCORE: ${model.correctAnswers} / ${model.questionList.length}',
-                                  style: Theme.of(context).textTheme.headline6,
+                                  style: Theme.of(context).textTheme.titleLarge,
                                 )
                               ],
                             ),

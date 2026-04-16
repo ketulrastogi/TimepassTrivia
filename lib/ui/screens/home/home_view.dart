@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:timepasstrivia/constants/const.dart';
@@ -9,7 +8,7 @@ import 'package:stacked/stacked.dart';
 class HomeScreenView extends StatelessWidget {
   HomeScreenView({Key? key}) : super(key: key);
 
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   static FirebaseAnalyticsObserver observer =
       FirebaseAnalyticsObserver(analytics: analytics);
 
@@ -19,24 +18,24 @@ class HomeScreenView extends StatelessWidget {
       viewModelBuilder: () => HomeScreenViewModel(),
       onDispose: (model) => model.bannerAd.dispose(),
       disposeViewModel: true,
-      onModelReady: (model) async {
-        await analytics.setCurrentScreen(
+      onViewModelReady: (model) async {
+        await analytics.logScreenView(
           screenName: 'Home Screen',
-          screenClassOverride: 'HomeScreenView',
+          screenClass: 'HomeScreenView',
         );
         await model.initialise();
       },
       builder: (context, model, child) {
-        return WillPopScope(
-          onWillPop: () async {
+        return PopScope(
+          canPop: true,
+          onPopInvokedWithResult: (didPop, result) async {
             // if (model.isRewardedAdReady) {
-            //   await analytics.setCurrentScreen(
+            //   await analytics.logScreenView(
             //     screenName: 'Rewarded Ad Screen',
-            //     screenClassOverride: 'RewardedAdScreen',
+            //     screenClass: 'RewardedAdScreen',
             //   );
             //   await model.showRewardedVideoAd();
             // }
-            return await Future.value(true);
           },
           child: SafeArea(
             child: Scaffold(
@@ -54,14 +53,14 @@ class HomeScreenView extends StatelessWidget {
                       margin: EdgeInsets.all(8.0),
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).accentColor,
+                        color: Theme.of(context).colorScheme.secondary,
                         // borderRadius: BorderRadius.circular(16.0),
                       ),
                       child: DropdownButton<String>(
                         value: model.selectedDifficulty,
                         elevation: 2,
                         underline: SizedBox.shrink(),
-                        dropdownColor: Theme.of(context).accentColor,
+                        dropdownColor: Theme.of(context).colorScheme.secondary,
                         items: model.difficultyList.map((String value) {
                           return DropdownMenuItem<String>(
                             value: value,
@@ -119,7 +118,7 @@ class HomeScreenView extends StatelessWidget {
                                         'assets/${model.categories.entries.elementAt(index).key}.png',
                                         color: Theme.of(context)
                                             .textTheme
-                                            .headline6
+                                            .titleLarge
                                             ?.color,
                                       ),
                                     ),
@@ -133,7 +132,7 @@ class HomeScreenView extends StatelessWidget {
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .subtitle1
+                                          .titleMedium
                                           ?.copyWith(
                                             fontWeight: FontWeight.w600,
                                             fontSize:
