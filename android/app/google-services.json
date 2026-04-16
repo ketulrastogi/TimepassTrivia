@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "951986868321",
+    "firebase_url": "https://timepass-trivia-default-rtdb.firebaseio.com",
     "project_id": "timepass-trivia",
     "storage_bucket": "timepass-trivia.appspot.com"
   },
@@ -40,7 +41,8 @@
             }
           ]
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-8811794994870209~4352477973"
     }
   ],
   "configuration_version": "1"

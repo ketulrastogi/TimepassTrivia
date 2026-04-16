@@ -6,6 +6,7 @@ class AppConstants {
   static final HtmlUnescape unescape = HtmlUnescape();
 
   static final themeData = ThemeData(
+    useMaterial3: false,
     primaryColor: Color(0xFF28284E),
     scaffoldBackgroundColor: Color(0xFF1F1F41),
     appBarTheme: AppBarTheme(
