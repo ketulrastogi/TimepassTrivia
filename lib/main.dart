@@ -4,10 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:provider/provider.dart';
 import 'package:timepasstrivia/app/app.locator.dart';
 import 'package:stacked_services/stacked_services.dart';
-import 'package:timepasstrivia/constants/ad_helper.dart';
 import 'package:timepasstrivia/constants/const.dart';
 import 'package:timepasstrivia/ui/setup_snackbar_ui.dart';
 

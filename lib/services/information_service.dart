@@ -1,7 +1,7 @@
 import 'package:observable_ish/value/value.dart';
 import 'package:stacked/stacked.dart';
 
-class InformationService with ReactiveServiceMixin {
+class InformationService with ListenableServiceMixin {
   InformationService() {
     listenToReactiveValues([_postCount]);
   }

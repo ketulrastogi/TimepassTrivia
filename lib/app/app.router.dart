@@ -4,16 +4,15 @@
 // StackedNavigatorGenerator
 // **************************************************************************
 
-// ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:flutter/foundation.dart' as _i6;
-import 'package:flutter/material.dart' as _i5;
+// ignore_for_file: public_member_api_docs
+
 import 'package:flutter/material.dart';
-import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i8;
-import 'package:timepasstrivia/models/trivia_question.dart' as _i7;
-import 'package:timepasstrivia/ui/screens/home/home_view.dart' as _i2;
-import 'package:timepasstrivia/ui/screens/quiz/quiz_view.dart' as _i3;
-import 'package:timepasstrivia/ui/screens/result/result_view.dart' as _i4;
+import 'package:stacked/stacked.dart';
+
+import '../models/trivia_question.dart';
+import '../ui/screens/home/home_view.dart';
+import '../ui/screens/quiz/quiz_view.dart';
+import '../ui/screens/result/result_view.dart';
 
 class Routes {
   static const homeScreenView = '/';
